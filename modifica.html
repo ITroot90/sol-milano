@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOL Modifica</title>
+<meta name="theme-color" content="#1F242C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SOL Modifica">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-modifica-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-modifica-192.png">
+<link rel="manifest" href="manifest-modifica.webmanifest">
+<style>
+  html,body{margin:0;height:100%;background:#1F242C;color:#E8EBF0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+  body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
+  iframe{display:block;border:0;width:100%;height:100%}
+  #msg{max-width:440px;margin:18vh auto 0;padding:0 24px;text-align:center;line-height:1.5}
+  #msg b{display:block;font-size:1.2rem;margin-bottom:8px}
+  #msg span{color:#9AA3B0}
+</style>
+</head>
+<body>
+<iframe id="app" title="SOL – Sala Operativa Locale" allow="clipboard-write"></iframe>
+<div id="msg" hidden><b>Link di modifica incompleto</b><span>Apri il link di modifica completo, quello che termina con <code>?k=…</code>, poi aggiungilo di nuovo alla schermata Home.</span></div>
+<script>
+  const EXEC = 'https://script.google.com/macros/s/AKfycbzZP-K0J8ZW8oAmXll79yjHpSZcou68S8RSSLpVem_DXLPcas7S4_IGxESiTSz5yKaq/exec';
+  const q = new URLSearchParams(location.search);
+  const ok = v => !!v && /^[A-Za-z0-9]{8,64}$/.test(v);
+  let k = q.get('k');
+  try { if (ok(k)) localStorage.setItem('sol_k', k); else if (!k) k = localStorage.getItem('sol_k'); } catch (e) {}
+  if (ok(k)) {
+    document.getElementById('app').src = EXEC + '?k=' + encodeURIComponent(k);
+  } else {
+    document.getElementById('app').remove();
+    document.getElementById('msg').hidden = false;
+  }
+</script>
+</body>
+</html>
