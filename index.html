@@ -65,8 +65,8 @@
   .tag{display:inline-block;font-weight:700;font-size:16px;padding:4px 8px;line-height:1;letter-spacing:.02em;border-radius:6px}
   .tag.mod{background:var(--cri);color:#fff;margin-right:10px}
   main.wc{flex:1;padding:40px 30px 50px}
-  h1{font-size:48px;line-height:1.04;margin:0 0 40px;font-weight:700}
-  h2{font-size:36px;margin:0 0 20px;font-weight:700}
+  h1{font-size:40px;line-height:1.08;margin:0 0 34px;font-weight:700}
+  h2{font-size:30px;margin:0 0 18px;font-weight:700}
   h3{font-size:24px;margin:0 0 15px;font-weight:700}
 
   /* ---------- scheda dello stato ---------- */
@@ -108,7 +108,12 @@
   .leaflet-bar a{background:#272D36!important;color:var(--txt)!important;border-color:var(--line)!important}
 
   .ft{background:var(--ft);border-top:1px solid var(--line);padding:25px 0;font-size:16px;color:#C9CED6}
-  .ft .wc{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .ft .wc{display:flex;flex-direction:column;gap:18px}
+  .ft .ft-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .ft .ft-info{border-top:1px solid var(--line2);padding-top:16px;line-height:1.5}
+  .ft .ft-info b{display:block;color:var(--txt);margin-bottom:4px}
+  .ft .ft-info a{color:#C9CED6;text-decoration:none} .ft .ft-info a:hover{text-decoration:underline}
+  .ft .ft-info .sp{color:var(--line);margin:0 8px}
   .loading{display:grid;place-items:center;min-height:40vh;color:var(--mut);text-align:center}
 
   /* ---------- modifica ---------- */
@@ -190,7 +195,7 @@
     .hd .r{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px}
     .clock{font-size:15px}.live{margin-top:0}
     main.wc{padding:28px 15px 40px}
-    h1{font-size:32px;margin-bottom:25px} h2{font-size:24px}
+    h1{font-size:28px;margin-bottom:22px} h2{font-size:22px}
     .card{padding:24px 22px;border-radius:20px}.card .top{gap:16px}.card .ico{width:78px;height:78px}
     .card .code{font-size:68px}.card .nm{font-size:26px;margin-top:16px}.card .ds{font-size:17px}
     .card .wm{width:240px;height:240px;right:-40px;bottom:-40px}
@@ -225,7 +230,15 @@
 <div class="wc" id="phWrap"></div>
 <main class="wc" id="main"><div class="loading">Caricamento dello stato…</div></main>
 
-<footer class="ft"><div class="wc"><span>Croce Rossa Italiana – Comitato di Milano · Sala Operativa Locale</span><span>Pagina aggiornata automaticamente</span></div></footer>
+<footer class="ft"><div class="wc">
+  <div class="ft-top"><span>Croce Rossa Italiana – Comitato di Milano · Sala Operativa Locale</span><span>Pagina aggiornata automaticamente</span></div>
+  <div class="ft-info">
+    <b>Info e contatti</b>
+    Croce Rossa Italiana – Comitato di Milano (ODV)<br>
+    Via Marcello Pucci 7 – 20145 Milano<br>
+    <a href="tel:+39023883">+39 02 3883</a><span class="sp">|</span><a href="mailto:sol@crimilano.it">sol@crimilano.it</a>
+  </div>
+</div></footer>
 
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="box">
